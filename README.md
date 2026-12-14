@@ -1,6 +1,6 @@
 # Triagem de URLs de phishing
 
-![Python](https://img.shields.io/badge/Python-3.13-24557c) [![MIT](https://img.shields.io/badge/código-MIT-28765b)](LICENSE) · [English](README.en.md) · [Ficha do modelo](MODEL_CARD.md)
+[![Testes e Docker](https://github.com/JoaoNevesdeSiqueira/phishing-url-detector/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JoaoNevesdeSiqueira/phishing-url-detector/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/Python-3.13-24557c) [![MIT](https://img.shields.io/badge/código-MIT-28765b)](LICENSE) · [English](README.en.md) · [Ficha do modelo](MODEL_CARD.md)
 
 Uma API local para estudar quais sinais de uma URL levam um classificador a recomendar revisão. A análise usa somente texto. Não abre o endereço, consulta DNS ou baixa a página.
 
