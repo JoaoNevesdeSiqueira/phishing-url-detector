@@ -5,7 +5,14 @@ requires-python = ">=3.13,<3.14"
 dependencies = ["tldextract>=5,<6","fastapi>=0.115,<1","uvicorn>=0.34,<1","idna>=3,<4"]
 
 [dependency-groups]
-dev = ["pytest","pytest-cov","httpx","ruff","scikit-learn>=1.6,<2","numpy>=2,<3"]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "scikit-learn>=1.6,<2",
+    "numpy>=2,<3",
+    "httpx2>=2.18.1",
+]
 
 [tool.pytest.ini_options]
 pythonpath=["."]

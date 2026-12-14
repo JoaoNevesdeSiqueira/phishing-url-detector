@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triagem de URLs</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f8;color:#182f49;font:16px/1.5 system-ui,sans-serif}
+header{border-bottom:1px solid #dae1ea;background:white}
+nav,main{max-width:850px;padding:0 24px;margin:auto}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{height:70px}nav b{display:flex;align-items:center;gap:10px}
+a{color:#214f9a}h1{font-size:clamp(30px,5vw,44px);letter-spacing:-.045em;line-height:1.1;margin:34px 0 14px}
+p,small{color:#50637a}small{display:block;margin-top:10px}
+section{background:white;border:1px solid #dae1ea;border-radius:18px;padding:24px;margin:20px 0;box-shadow:0 6px 24px #11274906}
+input,button{font:inherit;padding:13px 15px;border-radius:9px;border:1px solid #a3b6ce}
+input{flex:1;min-width:0;color:#182f49}label,h2{display:block;font-weight:650;font-size:17px;margin:0 0 12px}
+button{cursor:pointer;font-weight:650;background:#214fbe;color:white;border-color:#214fbe}
+button:hover{background:#14387e}strong{font-size:28px;letter-spacing:-.03em}
+#result{border-top:4px solid #214fbe}span{font-weight:650;font-variant-numeric:tabular-nums}#state{font-size:19px}
+hr{border:none;border-top:1px solid #dae1ea;margin:18px 0}
+#reasons .row{padding:5px 0}#error,.up{color:#9c4314}.down{color:#236963}
+@media(max-width:560px){form .row{display:grid;grid-template-columns:100%}section{padding:17px}main,nav{padding:0 16px}#state{font-size:16px}strong{font-size:23px}}
+</style>
+<header><nav><b><svg width="32" height="36" viewBox="0 0 32 36" aria-hidden="true"><path fill="#214fbe" d="M16 1 30 6V17Q30 27 16 35Q2 27 2 17V6Z"/><circle fill="none" stroke="white" stroke-width="2.4" cx="14" cy="15" r="5"/><path stroke="white" stroke-width="2.5" d="M18 19l5 5"/></svg>Triagem de URLs</b><a href="/docs">API ↗</a></nav></header>
+<main>
+<h1>O que o endereço indica?</h1>
+<p>O modelo busca sinais de phishing no texto da URL. O endereço é processado no servidor local sem abrir a página.</p>
+<section><form>
+<label for="url">Endereço para análise</label>
+<div class="row"><input id="url" type="text" required autocomplete="off" spellcheck="false" maxlength="4096" value="https://example.org/"><button>Analisar</button></div>
+<small>Exemplo fictício. Evite dados pessoais, senhas e links de acesso privado.</small>
+<div id="error" role="alert"></div>
+</form></section>
+<section id="result" aria-live="polite" hidden>
+<div class="row"><span id="state"></span><strong id="score"></strong></div>
+<small>O modelo recomenda revisão a partir de 0,50. O índice não é uma probabilidade calibrada.</small>
+<hr><h2>Fatores com maior influência</h2><div id="reasons"></div>
+<small>O sinal + aumenta o índice e o sinal − reduz. São exibidos apenas os três maiores efeitos em relação à média inicial das árvores.</small>
+</section>
+<p><b>Use como apoio à revisão.</b> Um índice baixo não garante que o link seja seguro. No conjunto de teste, 6.027 dos 16.005 casos de phishing ficaram abaixo do limite.</p>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+let sequence=0;
+function clearResult(){sequence++;get("result").hidden=true;get("error").textContent=""}
+get("url").oninput=clearResult;
+document.querySelector("form").onsubmit=async event=>{
+ event.preventDefault();clearResult();const current=sequence;
+ try{
+  const response=await fetch("/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:get("url").value})});
+  const data=await response.json();
+  if(sequence!==current)return;
+  if(!response.ok){get("error").textContent=data.detail;return}
+  get("state").textContent=data.review?"Revisão recomendada":"Abaixo do limite de revisão";
+  get("score").textContent=data.score.toFixed(3).replace(".",",");
+  get("reasons").replaceChildren(...data.reasons.map(item=>{
+    const row=document.createElement("div"),delta=document.createElement("span");
+    row.className="row";row.textContent=item.description;
+    delta.className=item.contribution>0?"up":"down";
+    delta.textContent=item.contribution.toLocaleString("pt-BR",{signDisplay:"always",minimumFractionDigits:3,maximumFractionDigits:3});
+    row.append(delta);return row
+  }));
+  get("result").hidden=false;
+ }catch{if(sequence===current)get("error").textContent="O servidor não respondeu. Tente novamente."}
+}
+</script>
+</html>
