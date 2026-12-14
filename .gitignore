@@ -1,0 +1,16 @@
+AGENTS.md
+.env*
+!.env.example
+data/
+.venv/
+__pycache__/
+.*cache/
+.coverage
+coverage.xml
+*.log
+*.pkl
+*.joblib
+_*/
+*entrevista*
+*revisao*
+*.docx

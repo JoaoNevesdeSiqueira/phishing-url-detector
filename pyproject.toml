@@ -1,0 +1,15 @@
+[project]
+name = "phishing-url-detector"
+version = "1.0.0"
+requires-python = ">=3.13,<3.14"
+dependencies = ["tldextract>=5,<6","fastapi>=0.115,<1","uvicorn>=0.34,<1","idna>=3,<4"]
+
+[dependency-groups]
+dev = ["pytest","pytest-cov","httpx","ruff","scikit-learn>=1.6,<2","numpy>=2,<3"]
+
+[tool.pytest.ini_options]
+pythonpath=["."]
+testpaths=["tests"]
+
+[tool.ruff.lint]
+select=["E4","E7","E9","F","I"]
