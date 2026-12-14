@@ -1,0 +1,6 @@
+**
+!pyproject.toml
+!uv.lock
+!src/*.py
+!model/forest.json
+!web/index.html
