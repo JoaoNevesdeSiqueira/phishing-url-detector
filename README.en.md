@@ -1,4 +1,4 @@
-# Phishing URL triage
+# ![Phishing URL triage](docs/img/cover-en.svg)
 
 A local FastAPI demo scores URL text without fetching pages or resolving addresses. Run `uv run --locked --no-dev uvicorn src.api:app --port 8525 --no-access-log` and open [the demo](http://127.0.0.1:8525/).
 
